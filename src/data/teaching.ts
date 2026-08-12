@@ -1,4 +1,4 @@
-export type TeachCategory = 'university' | 'workshop' | 'exec-ed' | 'research';
+export type TeachCategory = 'university' | 'workshop' | 'exec-ed' | 'research' | 'resources';
 
 export interface Teaching {
   id: string;
@@ -18,6 +18,7 @@ export const categories: { value: TeachCategory | 'all'; label: string }[] = [
   { value: 'workshop',   label: 'Workshop' },
   { value: 'exec-ed',    label: 'Executive Education' },
   { value: 'research',   label: 'Research' },
+  { value: 'resources',  label: 'Resources' },
 ];
 
 export const teaching: Teaching[] = [
@@ -203,5 +204,18 @@ export const teaching: Teaching[] = [
     siteUrl: 'https://michael-borck.github.io/fbl-six-months-later/',
     repoUrl: 'https://github.com/michael-borck/fbl-six-months-later',
     tags: ['machine learning', 'deployment', 'benchmarking'],
+  },
+
+  // ── Resources ─────────────────────────────────────────────
+  {
+    id: 'ai-toys',
+    name: 'AI Toys',
+    category: 'resources',
+    audience: 'Educators and anyone teaching AI concepts',
+    format: 'Interactive single-page toys',
+    description: 'Small self-contained pages that each break one stubborn misconception about AI and machine learning — the ones slides reliably fail to kill. No installs, no accounts; each toy works offline as a standalone file. Drop one into a lecture or hand it to students.',
+    siteUrl: 'https://aitoys.borck.education',
+    repoUrl: 'https://github.com/michael-borck/ai-toys',
+    tags: ['AI literacy', 'interactive', 'misconceptions', 'classroom resource'],
   },
 ];

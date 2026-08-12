@@ -122,7 +122,8 @@ function openTeach(id) {
     university: 'University',
     workshop: 'Workshop',
     'exec-ed': 'Executive Education',
-    research: 'Research'
+    research: 'Research',
+    resources: 'Resources'
   }[t.category] || t.category;
 
   document.getElementById('detail-content').innerHTML = `
@@ -175,7 +176,8 @@ function applyFilters() {
     university: 'University courses',
     workshop: 'Workshops',
     'exec-ed': 'Executive Education',
-    research: 'Research'
+    research: 'Research',
+    resources: 'Resources'
   }[cat] || cat;
   document.getElementById('grid-label').textContent = catLabel;
 }
