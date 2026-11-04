@@ -139,8 +139,6 @@ export const teaching: Teaching[] = [
     description: 'AI literacy training materials designed for Teaching Support Officers. Practical coverage of AI tools relevant to learning support, accessibility, and student engagement.',
     status: 'live',
     visibility: 'public',
-    siteUrl: 'https://michael-borck.github.io/curtin-tso-ai-literacy/',
-    repoUrl: 'https://github.com/michael-borck/curtin-tso-ai-literacy',
     tags: ['AI literacy', 'Curtin', 'support staff'],
     lastReviewed: '2026-11-04',
   },
