@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { teaching, categories } from '../data/teaching.ts';
 
-const teachingData = teaching;
+const teachingData = teaching.filter(t => t.visibility === 'public' && t.status !== 'archived');
 ---
 <Base title="teach.borck.education" description="Workshops, courses, and executive education by Michael Borck.">
 
@@ -126,6 +126,19 @@ function openTeach(id) {
     resources: 'Resources'
   }[t.category] || t.category;
 
+  const statusLabel = t.status === 'live' ? '' : t.status;
+  const primaryLink = t.siteUrl
+    ? `<a class="panel-cta" href="${t.siteUrl}" target="_blank">View materials →</a>`
+    : t.cta
+      ? `<a class="panel-cta" href="${t.cta.url}">${t.cta.label} →</a>`
+      : '';
+  const repoLink = t.repoUrl
+    ? `<div class="panel-repo-link"><a href="${t.repoUrl}" target="_blank">GitHub repo ↗</a></div>`
+    : '';
+  const seriesBlock = t.series
+    ? `<div class="panel-detail-label">Series</div><div class="panel-detail-value">${t.series}</div>`
+    : '';
+
   document.getElementById('detail-content').innerHTML = `
     <div class="teach-panel">
       <div class="panel-left">
@@ -133,14 +146,16 @@ function openTeach(id) {
         <div class="panel-meta">
           <span class="cat-badge">${catLabel}</span>
           <span class="format-badge">${t.format}</span>
+          ${statusLabel ? `<span class="format-badge">${statusLabel}</span>` : ''}
         </div>
         <p class="panel-desc">${t.description}</p>
         <div class="panel-detail-label">Audience</div>
         <div class="panel-detail-value">${t.audience}</div>
-        <a class="panel-cta" href="${t.siteUrl}" target="_blank">View materials →</a>
-        <div class="panel-repo-link"><a href="${t.repoUrl}" target="_blank">GitHub repo ↗</a></div>
+        ${primaryLink}
+        ${repoLink}
       </div>
       <div class="panel-right">
+        ${seriesBlock}
         <div class="panel-detail-label">Tags</div>
         <div class="panel-detail-value">${t.tags.map(tag => `<span class="cat-badge" style="margin-right:0.3rem">${tag}</span>`).join('')}</div>
         <div class="panel-detail-label" style="margin-top:1rem">Format</div>

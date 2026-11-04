@@ -1,15 +1,22 @@
 export type TeachCategory = 'university' | 'workshop' | 'exec-ed' | 'research' | 'resources';
+export type TeachStatus = 'concept' | 'draft' | 'pilot' | 'live' | 'superseded' | 'retired' | 'archived';
+export type TeachVisibility = 'public' | 'unlisted' | 'private' | 'client-only';
 
 export interface Teaching {
   id: string;
   name: string;
   category: TeachCategory;
+  series?: string;
   audience: string;
   format: string;
   description: string;
-  siteUrl: string;
-  repoUrl: string;
+  status: TeachStatus;
+  visibility: TeachVisibility;
+  siteUrl?: string;
+  repoUrl?: string;
+  cta?: { label: string; url: string };
   tags: string[];
+  lastReviewed: string;
 }
 
 export const categories: { value: TeachCategory | 'all'; label: string }[] = [
@@ -30,9 +37,12 @@ export const teaching: Teaching[] = [
     audience: 'Undergraduate business students',
     format: 'Semester course',
     description: 'Course materials and educational resources for MGMT1003. Covers management principles with AI-assisted learning workflows built on Quarto.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/mgmt1003/',
     repoUrl: 'https://github.com/michael-borck/mgmt1003',
     tags: ['management', 'quarto', 'course'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'assessment-2030-showcase',
@@ -41,9 +51,12 @@ export const teaching: Teaching[] = [
     audience: 'Educators and assessment designers',
     format: 'Showcase / interactive demo',
     description: 'Demonstrates an AI-integrated assessment model where students collaborate with AI as client and intern. A vision for where assessment practice is heading.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/assessment-2030-showcase/',
     repoUrl: 'https://github.com/michael-borck/assessment-2030-showcase',
     tags: ['assessment', 'AI in education', 'innovation'],
+    lastReviewed: '2026-11-04',
   },
 
   // ── Workshop ─────────────────────────────────────────────
@@ -54,9 +67,12 @@ export const teaching: Teaching[] = [
     audience: 'Faculty and teaching staff',
     format: '60-minute faculty development session',
     description: 'Helps educators understand and practically use AI in teaching. Covers tool selection, prompt design, assessment integrity, and privacy considerations.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/ai-for-educators/',
     repoUrl: 'https://github.com/michael-borck/ai-for-educators',
     tags: ['AI literacy', 'faculty development', 'teaching'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'ai-foundations',
@@ -65,9 +81,12 @@ export const teaching: Teaching[] = [
     audience: 'Educators — individual or small group',
     format: '2-hour training session / self-paced',
     description: 'AI literacy training for educators covering how language models work, where they fail, and how to use them responsibly. Suitable for one-on-one sessions or self-paced learning.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/ai-foundations/',
     repoUrl: 'https://github.com/michael-borck/ai-foundations',
     tags: ['AI literacy', 'training', 'foundations'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'ai-in-the-curriculum',
@@ -76,9 +95,12 @@ export const teaching: Teaching[] = [
     audience: 'Curriculum designers and educators',
     format: 'Presentation and workshop',
     description: 'Frameworks and practical materials for integrating AI into existing curricula. Covers alignment with learning outcomes, AI-resilient assessment design, and ethical considerations.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/ai-in-the-curriculum/',
     repoUrl: 'https://github.com/michael-borck/ai-in-the-curriculum',
     tags: ['curriculum', 'AI in education', 'design'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'ai-in-pedagogical-design-and-delivery',
@@ -87,9 +109,12 @@ export const teaching: Teaching[] = [
     audience: 'Higher education teaching staff',
     format: 'Workshop',
     description: 'Workshop materials for integrating AI tools into higher education teaching practices. Covers pedagogical design principles, delivery strategies, and student engagement.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/ai-in-pedagogical-design-and-delivery/',
     repoUrl: 'https://github.com/michael-borck/ai-in-pedagogical-design-and-delivery',
     tags: ['pedagogy', 'higher education', 'design'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'beyond-generic-ai-chatbot',
@@ -98,9 +123,12 @@ export const teaching: Teaching[] = [
     audience: 'Educators',
     format: 'Workshop',
     description: 'Privacy-focused AI tools for educators covering essay feedback, curriculum design, and communication. Moves beyond generic chatbot prompting toward purpose-built educational workflows.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/beyond-generic-ai-chatbot/',
     repoUrl: 'https://github.com/michael-borck/beyond-generic-ai-chatbot',
     tags: ['privacy', 'AI tools', 'educators'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'curtin-tso-ai-literacy',
@@ -109,9 +137,12 @@ export const teaching: Teaching[] = [
     audience: 'Teaching Support Officers, Curtin University',
     format: 'Workshop',
     description: 'AI literacy training materials designed for Teaching Support Officers. Practical coverage of AI tools relevant to learning support, accessibility, and student engagement.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/curtin-tso-ai-literacy/',
     repoUrl: 'https://github.com/michael-borck/curtin-tso-ai-literacy',
     tags: ['AI literacy', 'Curtin', 'support staff'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'food-science-ai-workshop',
@@ -120,9 +151,12 @@ export const teaching: Teaching[] = [
     audience: 'Food science students and researchers',
     format: 'Interactive workshop',
     description: 'Teaches food science students AI-assisted research workflows — literature synthesis, data analysis, and scientific writing with AI as a collaborative tool.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/food-science-ai-workshop/',
     repoUrl: 'https://github.com/michael-borck/food-science-ai-workshop',
     tags: ['food science', 'research workflows', 'interdisciplinary'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'agvise-ai-seminar-handouts',
@@ -131,55 +165,86 @@ export const teaching: Teaching[] = [
     audience: 'Agricultural consultants',
     format: 'Seminar with handouts',
     description: 'HTML-based seminar materials teaching AI applications for agricultural consulting — automation, client reporting, and decision-support tools relevant to the industry.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/agvise-ai-seminar-handouts/',
     repoUrl: 'https://github.com/michael-borck/agvise-ai-seminar-handouts',
     tags: ['agriculture', 'consulting', 'AI applications'],
+    lastReviewed: '2026-11-04',
   },
 
   // ── Executive Education ───────────────────────────────────
   {
-    id: 'ai-leadership-and-pm',
-    name: 'AI Leadership & Project Management',
+    id: 'the-human-edge',
+    name: 'The Human Edge',
     category: 'exec-ed',
-    audience: 'Managers and project leaders',
-    format: 'Masterclass',
-    description: 'Teaching materials and frameworks for leading AI projects and managing AI-enabled teams. Covers governance, risk, vendor evaluation, and building AI literacy within organisations.',
-    siteUrl: 'https://michael-borck.github.io/ai-leadership-and-pm/',
-    repoUrl: 'https://github.com/michael-borck/ai-leadership-and-pm',
-    tags: ['leadership', 'project management', 'governance'],
+    series: 'AI judgement',
+    audience: 'Professionals using AI at work',
+    format: 'One-day masterclass',
+    description: 'Using and delivering AI with judgement. Four sessions — Judge, Brief, Check and Deliver — built around practical tools for trusting, briefing and checking AI output.',
+    status: 'live',
+    visibility: 'public',
+    siteUrl: 'https://michael-borck.github.io/the-human-edge/',
+    repoUrl: 'https://github.com/michael-borck/the-human-edge',
+    tags: ['judgement', 'AI literacy', 'professional practice'],
+    lastReviewed: '2026-11-04',
   },
   {
-    id: 'ai-for-professionals',
-    name: 'AI for Professionals',
+    id: 'ai-in-strategy',
+    name: 'AI in Strategy',
     category: 'exec-ed',
-    audience: 'Working professionals',
-    format: 'Hands-on workshop',
-    description: 'Practical AI skills and literacy for workplace applications. Participants leave with working knowledge of prompting, tool selection, and responsible AI use in professional contexts.',
-    siteUrl: 'https://michael-borck.github.io/ai-for-professionals/',
-    repoUrl: 'https://github.com/michael-borck/ai-for-professionals',
-    tags: ['professional development', 'AI skills', 'workplace'],
+    series: 'AI strategy',
+    audience: 'Executives, strategists and portfolio leaders',
+    format: 'One-day masterclass',
+    description: 'Choosing where to invest. Frameworks for evaluating AI initiatives, balancing a portfolio and separating a strong investment case from a confident-sounding trap.',
+    status: 'live',
+    visibility: 'public',
+    siteUrl: 'https://michael-borck.github.io/ai-in-strategy/',
+    repoUrl: 'https://github.com/michael-borck/ai-in-strategy',
+    tags: ['strategy', 'investment', 'portfolio'],
+    lastReviewed: '2026-11-04',
   },
   {
-    id: 'ai-business-innovation',
-    name: 'AI Business Innovation',
+    id: 'copilot-in-practice',
+    name: 'Copilot in Practice',
     category: 'exec-ed',
-    audience: 'Executives and senior managers',
-    format: 'Masterclass',
-    description: 'Strategic frameworks and materials for evaluating and investing in AI initiatives. Covers opportunity assessment, build vs buy decisions, ROI, and organisational readiness.',
-    siteUrl: 'https://michael-borck.github.io/ai-business-innovation/',
-    repoUrl: 'https://github.com/michael-borck/ai-business-innovation',
-    tags: ['strategy', 'innovation', 'executive'],
+    series: 'Copilot pathway',
+    audience: 'Professional services and client-facing teams',
+    format: 'Half-day workshop',
+    description: 'Getting real work done with Microsoft Copilot. Covers context, the carry pattern, RTCF, checking and one workflow the participant can take back to work. Available for pilot delivery.',
+    status: 'draft',
+    visibility: 'public',
+    cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20in%20Practice%20enquiry' },
+    tags: ['Copilot', 'workflow', 'Microsoft 365'],
+    lastReviewed: '2026-11-04',
   },
   {
-    id: 'aaac-ai-innovation',
-    name: 'AAAC AI Innovation',
+    id: 'copilot-workflow-lab',
+    name: 'Copilot Workflow Lab',
     category: 'exec-ed',
-    audience: 'Business leaders and practitioners',
-    format: 'Presentation and workshop',
-    description: 'Strategic frameworks and presentation materials for implementing AI technologies in business. Covers adoption roadmaps, change management, and innovation governance.',
-    siteUrl: 'https://michael-borck.github.io/AAAC-AI-Innovation/',
-    repoUrl: 'https://github.com/michael-borck/AAAC-AI-Innovation',
-    tags: ['AI adoption', 'innovation', 'implementation'],
+    series: 'Copilot pathway',
+    audience: 'Copilot in Practice alumni',
+    format: '90-minute follow-up lab',
+    description: 'A practice lab for one real workflow. Qualify the task, map it, build a reusable brief, test a case and set a 30-day gate.',
+    status: 'draft',
+    visibility: 'public',
+    cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20Workflow%20Lab%20enquiry' },
+    tags: ['Copilot', 'workflow', 'follow-up'],
+    lastReviewed: '2026-11-04',
+  },
+  {
+    id: 'copilot-workflows-agents',
+    name: 'Copilot Workflows and Agents',
+    category: 'exec-ed',
+    series: 'Copilot pathway',
+    audience: 'Experienced Copilot users with a real workflow',
+    format: 'Advanced half-day workshop',
+    description: 'Turn a tested workflow into a governed prompt or agent. Covers qualification, baselines, testing, least access, checkpoints and a 30-day gate.',
+    status: 'draft',
+    visibility: 'public',
+    cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20Workflows%20and%20Agents%20enquiry' },
+    tags: ['Copilot', 'agents', 'governance'],
+    lastReviewed: '2026-11-04',
   },
 
   // ── Research ──────────────────────────────────────────────
@@ -190,9 +255,12 @@ export const teaching: Teaching[] = [
     audience: 'Mixed: researchers, practitioners, students',
     format: 'Quarto book / presentation',
     description: 'Documentation and presentations covering human-in-the-loop machine learning concepts — where and why human judgment remains essential in automated systems.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/human-in-the-loop/',
     repoUrl: 'https://github.com/michael-borck/human-in-the-loop',
     tags: ['machine learning', 'human-in-the-loop', 'research'],
+    lastReviewed: '2026-11-04',
   },
   {
     id: 'fbl-six-months-later',
@@ -201,9 +269,12 @@ export const teaching: Teaching[] = [
     audience: 'Academics and ML practitioners',
     format: 'Analysis and presentation',
     description: 'Analyses FBL machine learning system performance and changes six months post-deployment. Documents real-world drift, retraining decisions, and lessons from sustained production use.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://michael-borck.github.io/fbl-six-months-later/',
     repoUrl: 'https://github.com/michael-borck/fbl-six-months-later',
     tags: ['machine learning', 'deployment', 'benchmarking'],
+    lastReviewed: '2026-11-04',
   },
 
   // ── Resources ─────────────────────────────────────────────
@@ -214,8 +285,11 @@ export const teaching: Teaching[] = [
     audience: 'Educators and anyone teaching AI concepts',
     format: 'Interactive single-page toys',
     description: 'Small self-contained pages that each break one stubborn misconception about AI and machine learning — the ones slides reliably fail to kill. No installs, no accounts; each toy works offline as a standalone file. Drop one into a lecture or hand it to students.',
+    status: 'live',
+    visibility: 'public',
     siteUrl: 'https://aitoys.borck.education',
     repoUrl: 'https://github.com/michael-borck/ai-toys',
     tags: ['AI literacy', 'interactive', 'misconceptions', 'classroom resource'],
+    lastReviewed: '2026-11-04',
   },
 ];
