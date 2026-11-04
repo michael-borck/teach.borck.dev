@@ -131,18 +131,6 @@ export const teaching: Teaching[] = [
     lastReviewed: '2026-11-04',
   },
   {
-    id: 'curtin-tso-ai-literacy',
-    name: 'AI Literacy for TSOs',
-    category: 'workshop',
-    audience: 'Teaching Support Officers, Curtin University',
-    format: 'Workshop',
-    description: 'AI literacy training materials designed for Teaching Support Officers. Practical coverage of AI tools relevant to learning support, accessibility, and student engagement.',
-    status: 'live',
-    visibility: 'public',
-    tags: ['AI literacy', 'Curtin', 'support staff'],
-    lastReviewed: '2026-11-04',
-  },
-  {
     id: 'food-science-ai-workshop',
     name: 'AI for Food Science',
     category: 'workshop',
@@ -213,7 +201,7 @@ export const teaching: Teaching[] = [
     status: 'draft',
     visibility: 'public',
     cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20in%20Practice%20enquiry' },
-    tags: ['Copilot', 'workflow', 'Microsoft 365'],
+    tags: ['Copilot', 'workflow', 'AI literacy', 'Microsoft 365'],
     lastReviewed: '2026-11-04',
   },
   {
@@ -227,7 +215,7 @@ export const teaching: Teaching[] = [
     status: 'draft',
     visibility: 'public',
     cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20Workflow%20Lab%20enquiry' },
-    tags: ['Copilot', 'workflow', 'follow-up'],
+    tags: ['Copilot', 'workflow', 'AI literacy', 'follow-up'],
     lastReviewed: '2026-11-04',
   },
   {
@@ -241,7 +229,7 @@ export const teaching: Teaching[] = [
     status: 'draft',
     visibility: 'public',
     cta: { label: 'Enquire', url: 'mailto:hello@borck.dev?subject=Copilot%20Workflows%20and%20Agents%20enquiry' },
-    tags: ['Copilot', 'agents', 'governance'],
+    tags: ['Copilot', 'agents', 'AI literacy', 'governance'],
     lastReviewed: '2026-11-04',
   },
 
